@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>作业 2（HW2）成绩查询</title>
+  <style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#182230;--muted:#667085;--accent:#2f6fed;--line:#e7eaf0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:720px;margin:auto;padding:28px 18px 56px}.hero{padding:20px 2px 22px}.eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em}h1{font-size:28px;line-height:1.25;margin:10px 0 8px}.subtitle{color:var(--muted);margin:0;line-height:1.7}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #16233d08}form{display:flex;gap:10px;margin-top:18px}input{flex:1;min-width:0;border:1px solid #d9dee8;border-radius:12px;padding:14px 15px;font-size:16px;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}button{border:0;border-radius:12px;padding:0 20px;color:#fff;background:var(--accent);font-size:16px;font-weight:700}.hint{color:var(--muted);font-size:13px;margin:12px 2px 0}.error{color:#b42318;background:#fff1f0;border-radius:10px;padding:12px;margin-top:14px}#result{margin-top:18px}.identity{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:17px;border-bottom:1px solid var(--line)}.name{font-size:23px;font-weight:800}.meta{color:var(--muted);font-size:14px;margin-top:6px}.score{text-align:right;color:var(--accent);font-size:30px;font-weight:800;white-space:nowrap}.score small{display:block;color:var(--muted);font-size:12px;font-weight:500}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}.metric{border:1px solid var(--line);border-radius:12px;padding:11px 12px}.metric span{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}.metric b{font-size:17px}.block{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}h3{font-size:15px;margin:0 0 9px}p{white-space:pre-wrap;line-height:1.75;margin:0;font-size:14px}footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}@media(max-width:520px){form{flex-direction:column}button{height:48px}.score{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">R 语言课程</div>
+    <h1>作业 2（HW2）成绩查询</h1>
+  </header>
+  <div class="card">
+    <label for="sid">学号</label>
+    <form>
+      <input id="sid" type="text" inputmode="numeric" autocomplete="off" placeholder="请输入 10 位学号">
+      <button type="submit">查询成绩</button>
+    </form>
+    <p class="error" id="error" role="status" hidden></p>
+    <section id="result" aria-live="polite" hidden>
+      <div class="identity">
+        <div class="name" id="name"></div>
+        <div class="score"><span id="score"></span><small>HW2 分数</small></div>
+      </div>
+      <section class="block"><h3>主要反馈</h3><p id="feedback"></p></section>
+    </section>
+  </div>
+</main>
+<script id="records" type="application/json">{"2501110707": {"name": "刁飞羽", "score": 9, "feedback": "心得部分尤其是第一段文本存在AI写作的痕迹"}, "2601110917": {"name": "刘嘉伟", "score": 8.5, "feedback": "目录请使用推荐的侧边栏设计；选文是否符合要求未说明；文件名和报告名称不符合规范，均为“R语言中作业2”；排版呈现可以更美观一些"}, "2601212319": {"name": "叶彦修", "score": 10, "feedback": null}, "2601111457": {"name": "吴玉蓉", "score": 9, "feedback": "实操心得可以增加一些更深入的跟本次作业有关的发现"}, "2601212312": {"name": "周梦婕", "score": 8.5, "feedback": "请使用侧边栏设计HTML文件；排版可以再优化；PROMPT文件缺失"}, "2601213639": {"name": "田文秋", "score": 8.5, "feedback": "请使用侧边栏设计HTML文件；排版可以再优化；PROMPT文件缺失"}, "2601212315": {"name": "黄樾", "score": 8.5, "feedback": "请使用侧边栏设计HTML文件；排版可以再优化；PROMPT文件缺失"}, "2601212308": {"name": "魏敏慧", "score": 8.5, "feedback": "请使用侧边栏设计HTML文件；排版可以再优化；PROMPT文件缺失"}, "2601212316": {"name": "孙亦宸", "score": 10, "feedback": null}, "2601210923": {"name": "张玮烨", "score": 10, "feedback": null}, "2601111458": {"name": "张紫涵", "score": 10, "feedback": null}, "2501212221": {"name": "李茹洁", "score": 10, "feedback": null}, "2601111456": {"name": "王冀为", "score": 10, "feedback": null}, "2601111463": {"name": "白家蕾", "score": 10, "feedback": null}, "2601212310": {"name": "许欣悦", "score": 10, "feedback": null}, "2601110926": {"name": "谢文达", "score": 10, "feedback": null}, "2601111452": {"name": "陈法榕", "score": 10, "feedback": null}, "2501111339": {"name": "髙田美櫻子", "score": 9, "feedback": "SPEARMAN相关分析的假设检验没有看到"}, "2501212223": {"name": "龙宝鸿", "score": 9, "feedback": "假设检验的过程细节没看到"}, "2501111337": {"name": "丁垂云", "score": 10, "feedback": null}}</script>
+<script>
+  const get = id => document.getElementById(id);
+  const records = JSON.parse(get('records').textContent);
+  const input = get('sid');
+  const result = get('result');
+  const error = get('error');
+  document.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const id = input.value.normalize('NFKC').trim();
+    result.hidden = true;
+    error.hidden = true;
+    if (!/^[0-9]{10}$/.test(id) || !Object.hasOwn(records, id)) {
+      error.textContent = /^[0-9]{10}$/.test(id)
+        ? '未查到该学号，请核对后重试。'
+        : '请输入 10 位数字学号。';
+      error.hidden = false;
+      return;
+    }
+    const record = records[id];
+    get('name').textContent = record.name;
+    get('score').textContent = record.score;
+    get('feedback').textContent = record.feedback || '暂无书面反馈。';
+    result.hidden = false;
+  });
+</script>
+</body>
+</html>
